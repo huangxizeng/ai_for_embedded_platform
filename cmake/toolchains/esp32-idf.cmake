@@ -1,0 +1,10 @@
+set(CMAKE_SYSTEM_NAME Generic)
+set(CMAKE_SYSTEM_PROCESSOR xtensa)
+set(TARGET_PLATFORM "esp32" CACHE STRING "Target platform")
+
+if(DEFINED ENV{IDF_PATH})
+    set(IDF_PATH "$ENV{IDF_PATH}")
+    if(EXISTS "${IDF_PATH}/tools/cmake/toolchain-esp32.cmake")
+        set(CMAKE_TOOLCHAIN_FILE "${IDF_PATH}/tools/cmake/toolchain-esp32.cmake")
+    endif()
+endif()
