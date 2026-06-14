@@ -38,6 +38,28 @@ else()
 endif()
 
 # =============================================================================
+# Module compile definitions (passed to C preprocessor)
+# =============================================================================
+if(MODULE_ALERT)
+    add_definitions(-DMODULE_ALERT=1)
+endif()
+if(MODULE_STORAGE)
+    add_definitions(-DMODULE_STORAGE=1)
+endif()
+if(MODULE_COMM)
+    add_definitions(-DMODULE_COMM=1)
+endif()
+if(MODULE_PROTOCOL)
+    add_definitions(-DMODULE_PROTOCOL=1)
+endif()
+if(MODULE_DEVICE)
+    add_definitions(-DMODULE_DEVICE=1)
+endif()
+if(MODULE_UI_LVGL)
+    add_definitions(-DMODULE_UI_LVGL=1)
+endif()
+
+# =============================================================================
 # Build modules based on configuration
 # =============================================================================
 if(MODULE_CORE)
