@@ -39,6 +39,9 @@ result_t ui_init(event_bus_t *bus)
     event_bus_subscribe(bus, EVT_ALERT_TRIGGERED, on_alert_event, NULL);
     event_bus_subscribe(bus, EVT_DEVICE_STATE_CHANGED, on_device_event, NULL);
 
+    /* Initialize LVGL (real or stub) */
+    ui_lvgl_init();
+
     LOG_INFO(TAG, "UI module initialized");
     return RESULT_OK;
 }
@@ -68,6 +71,9 @@ result_t ui_stop(void)
 result_t ui_update(void)
 {
     if (!s_running) return RESULT_OK;
+
+    /* Let LVGL process events (real or stub) */
+    ui_lvgl_update();
 
     switch (s_current_page) {
     case UI_PAGE_HOME:
@@ -102,15 +108,14 @@ result_t ui_set_event_callback(ui_event_cb cb, void *user_data)
 
 result_t ui_show_alert(uint32_t alert_id, const char *message, uint8_t level)
 {
-    (void)alert_id;
-    LOG_INFO(TAG, "Alert display: level=%d msg=%s", level, message ? message : "");
+    LOG_INFO(TAG, "Alert: id=%u level=%d msg=%s", alert_id, level, message ? message : "");
+    ui_lvgl_set_status(message ? message : "Alert");
     return RESULT_OK;
 }
 
 result_t ui_show_device_status(uint32_t device_id, const char *name, uint8_t state)
 {
-    (void)device_id;
-    LOG_INFO(TAG, "Device status: name=%s state=%d", name ? name : "", state);
+    LOG_INFO(TAG, "Device: id=%u name=%s state=%d", device_id, name ? name : "", state);
     return RESULT_OK;
 }
 
@@ -118,12 +123,14 @@ result_t ui_show_toast(const char *message, uint32_t duration_ms)
 {
     (void)duration_ms;
     LOG_INFO(TAG, "Toast: %s", message ? message : "");
+    ui_lvgl_set_status(message ? message : "");
     return RESULT_OK;
 }
 
 void ui_deinit(void)
 {
     s_running = false;
+    ui_lvgl_deinit();
     s_event_bus = NULL;
     s_event_callback = NULL;
     LOG_INFO(TAG, "UI module deinitialized");

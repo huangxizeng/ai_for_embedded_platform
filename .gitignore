@@ -30,3 +30,7 @@ cmake_install.cmake
 Makefile
 CTestTestfile.cmake
 Testing/
+
+# Third-party libraries (download separately)
+third_party/lvgl/
+third_party/*.zip
