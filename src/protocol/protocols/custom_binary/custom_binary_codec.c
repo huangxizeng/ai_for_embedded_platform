@@ -44,7 +44,9 @@ static result_t custom_decode(const uint8_t *buf, size_t len,
 {
     if (len < CUSTOM_MIN_LEN || buf[0] != CUSTOM_SOF) return RESULT_INVALID_PARAM;
 
-    uint8_t data_len = buf[1] - 1;
+    uint16_t data_len = buf[1] - 1;
+    if (len < (size_t)(2 + data_len + 2)) return RESULT_INVALID_PARAM;
+
     uint16_t crc_calc = custom_calc_crc(buf, 2 + data_len);
     uint16_t crc_recv = ((uint16_t)buf[2 + data_len] << 8) | buf[3 + data_len];
 
