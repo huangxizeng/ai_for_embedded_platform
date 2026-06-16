@@ -18,13 +18,18 @@ elseif(TARGET_PLATFORM STREQUAL "harmonyos")
     list(APPEND UI_SOURCES drivers/display_stm32.c drivers/input_stm32.c)
 endif()
 
-# LVGL integration (if available)
+# LVGL integration
 set(LVGL_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../third_party/lvgl")
 if(EXISTS "${LVGL_DIR}/CMakeLists.txt")
     message(STATUS "LVGL found at ${LVGL_DIR}, building with LVGL support")
     add_definitions(-DLVGL_ENABLED=1)
+
+    # LVGL v9: point to lv_conf.h in the parent directory
+    set(LV_BUILD_CONF_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../third_party" CACHE PATH "LVGL conf dir")
+    set(CONFIG_LV_BUILD_DEMOS OFF CACHE BOOL "" FORCE)
+    set(CONFIG_LV_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+
     add_subdirectory(${LVGL_DIR} ${CMAKE_BINARY_DIR}/lvgl)
-    list(APPEND UI_SOURCES ui_lvgl.c)
 else()
     message(STATUS "LVGL not found, building UI module without LVGL (stub mode)")
     add_definitions(-DLVGL_ENABLED=0)
