@@ -1,0 +1,2 @@
+# ai_for_embedded_platform
+由ai生成的多平台嵌入式工业软件demo
