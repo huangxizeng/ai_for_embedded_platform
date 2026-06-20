@@ -67,6 +67,7 @@ result_t event_bus_process(event_bus_t *bus)
 
         for (uint32_t i = 0; i < EVENT_BUS_MAX_HANDLERS; i++) {
             if (bus->subscriptions[i].active &&
+                bus->subscriptions[i].handler &&
                 (bus->subscriptions[i].type == evt->type ||
                  bus->subscriptions[i].type == EVT_NONE)) {
                 bus->subscriptions[i].handler(evt,

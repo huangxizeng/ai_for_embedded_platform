@@ -5,7 +5,7 @@
 #include "core/event_bus.h"
 
 #define PROTOCOL_MAX_FRAME_SIZE  512
-#define PROTOCOL_MAX_PROTOS      8
+#define PROTOCOL_MAX_PROTOS      16
 
 typedef struct {
     uint32_t source_addr;

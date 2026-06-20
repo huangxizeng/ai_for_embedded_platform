@@ -39,4 +39,11 @@ void test_kv_delete(void)
 {
     storage_kv_set_u32("del_key", 100);
     TEST_ASSERT_EQUAL(RESULT_OK, storage_kv_delete("del_key"));
+
+
+int main(void)
+{
+    UNITY_BEGIN();
+    return UNITY_END();
 }
+

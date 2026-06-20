@@ -40,3 +40,8 @@ void ui_lvgl_deinit(void)
     ui_input_deinit();
     LOG_INFO(TAG, "UI deinitialized (stub mode)");
 }
+
+bool ui_display_is_running(void)
+{
+    return true;
+}

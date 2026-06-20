@@ -72,4 +72,11 @@ void test_modbus_rtu_process(void)
     TEST_ASSERT_EQUAL(RESULT_OK,
         protocol_process_frame(0x0100, frame, 8, &response));
     TEST_ASSERT_EQUAL_UINT8(0x03, response.header.function_code);
+
+
+int main(void)
+{
+    UNITY_BEGIN();
+    return UNITY_END();
 }
+

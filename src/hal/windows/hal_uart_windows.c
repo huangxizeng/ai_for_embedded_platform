@@ -47,6 +47,15 @@ result_t hal_uart_set_rx_callback(uart_port_t port, uart_rx_cb cb, void *user_da
     return RESULT_OK;
 }
 
+result_t hal_uart_simulate_rx(uart_port_t port, uint8_t byte)
+{
+    if (port >= UART_PORT_MAX || !g_uart_ctx[port].initialized) return RESULT_INVALID_PARAM;
+    if (g_uart_ctx[port].rx_callback) {
+        g_uart_ctx[port].rx_callback(port, byte, g_uart_ctx[port].rx_user_data);
+    }
+    return RESULT_OK;
+}
+
 void hal_uart_deinit(uart_port_t port)
 {
     if (port < UART_PORT_MAX) {

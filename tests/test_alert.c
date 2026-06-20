@@ -56,4 +56,11 @@ void test_alert_acknowledge(void)
 
     alert_get_history(records, 10, &count);
     TEST_ASSERT_EQUAL(ALERT_STATE_ACKNOWLEDGED, records[0].state);
+
+
+int main(void)
+{
+    UNITY_BEGIN();
+    return UNITY_END();
 }
+

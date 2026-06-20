@@ -43,6 +43,7 @@ static result_t custom_decode(const uint8_t *buf, size_t len,
                               protocol_frame_t *frame)
 {
     if (len < CUSTOM_MIN_LEN || buf[0] != CUSTOM_SOF) return RESULT_INVALID_PARAM;
+    if (buf[1] < 1) return RESULT_INVALID_PARAM;
 
     uint16_t data_len = buf[1] - 1;
     if (len < (size_t)(2 + data_len + 2)) return RESULT_INVALID_PARAM;

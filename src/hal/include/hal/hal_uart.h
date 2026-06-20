@@ -15,6 +15,7 @@ typedef struct {
     uint8_t  stop_bits;
     uint8_t  parity;
     bool     flow_control;
+    uint8_t  de_pin;
 } uart_config_t;
 
 typedef void (*uart_rx_cb)(uart_port_t port, uint8_t byte, void *user_data);

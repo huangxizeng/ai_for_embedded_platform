@@ -5,8 +5,10 @@
 
 typedef enum {
     COMM_TYPE_DIO = 0,
+    COMM_TYPE_RS232,
     COMM_TYPE_UART,
     COMM_TYPE_RS485,
+    COMM_TYPE_TTL,
     COMM_TYPE_BLE,
     COMM_TYPE_HTTP,
     COMM_TYPE_MAX,

@@ -56,4 +56,11 @@ void test_device_get_all(void)
     uint32_t count = 0;
     TEST_ASSERT_EQUAL(RESULT_OK, device_get_all(records, 10, &count));
     TEST_ASSERT_EQUAL(2, count);
+
+
+int main(void)
+{
+    UNITY_BEGIN();
+    return UNITY_END();
 }
+

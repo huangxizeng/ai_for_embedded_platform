@@ -2,7 +2,6 @@ set(COMM_SOURCES
     comm_dio.c
     comm_uart.c
     comm_ble.c
-    comm_http.c
 )
 
 add_library(comm STATIC ${COMM_SOURCES})

@@ -24,6 +24,7 @@ result_t alert_get_history(alert_record_t *records, uint32_t max_count,
                            uint32_t *actual_count);
 result_t alert_get_active(alert_record_t *records, uint32_t max_count,
                           uint32_t *actual_count);
+uint32_t alert_get_active_count(void);
 void     alert_deinit(void);
 
 #endif

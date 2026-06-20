@@ -5,7 +5,7 @@ set(APP_SOURCES
 add_executable(embedded_app ${APP_SOURCES})
 target_include_directories(embedded_app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
-set(APP_LINK_LIBS core hal)
+set(APP_LINK_LIBS hal)
 
 if(MODULE_ALERT)
     list(APPEND APP_LINK_LIBS alert)
@@ -26,4 +26,10 @@ if(MODULE_UI_LVGL)
     list(APPEND APP_LINK_LIBS ui)
 endif()
 
-target_link_libraries(embedded_app PRIVATE ${APP_LINK_LIBS})
+list(APPEND APP_LINK_LIBS core)
+
+if(MSVC)
+    target_link_libraries(embedded_app PRIVATE ${APP_LINK_LIBS})
+else()
+    target_link_libraries(embedded_app PRIVATE -Wl,--start-group ${APP_LINK_LIBS} -Wl,--end-group)
+endif()

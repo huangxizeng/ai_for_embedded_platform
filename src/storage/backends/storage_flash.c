@@ -24,12 +24,17 @@ static result_t flash_backend_read(void *ctx, uint32_t key, uint8_t *buf,
 {
     flash_backend_ctx_t *fctx = (flash_backend_ctx_t *)ctx;
     uint32_t addr = fctx->base_addr + (key % (fctx->size / 256)) * 256;
-    return hal_flash_read(fctx->region, addr, buf, len);
+    result_t ret = hal_flash_read(fctx->region, addr, buf, len);
+    if (ret == RESULT_OK && read_len) {
+        *read_len = len;
+    }
+    return ret;
 }
 
 static result_t flash_backend_write(void *ctx, uint32_t key,
                                     const uint8_t *buf, size_t len)
 {
+    if (len > 256) return RESULT_INVALID_PARAM;
     flash_backend_ctx_t *fctx = (flash_backend_ctx_t *)ctx;
     uint32_t addr = fctx->base_addr + (key % (fctx->size / 256)) * 256;
     hal_flash_erase(fctx->region, addr, 256);

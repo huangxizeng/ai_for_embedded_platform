@@ -69,3 +69,14 @@ void test_event_bus_queue_full(void)
 
     event_bus_deinit(&bus);
 }
+
+int main(void)
+{
+    UNITY_BEGIN();
+    RUN_TEST(test_event_bus_init);
+    RUN_TEST(test_event_bus_subscribe);
+    RUN_TEST(test_event_bus_publish);
+    RUN_TEST(test_event_bus_unsubscribe);
+    RUN_TEST(test_event_bus_queue_full);
+    return UNITY_END();
+}

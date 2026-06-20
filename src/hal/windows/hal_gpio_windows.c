@@ -14,6 +14,13 @@ typedef struct {
 
 static gpio_ctx_t g_gpio_ctx[256];
 
+static void trigger_irq(uint8_t pin)
+{
+    if (g_gpio_ctx[pin].irq_callback) {
+        g_gpio_ctx[pin].irq_callback(pin, g_gpio_ctx[pin].irq_user_data);
+    }
+}
+
 result_t hal_gpio_init(uint8_t pin, const gpio_config_t *config)
 {
     if (!config) return RESULT_INVALID_PARAM;
@@ -28,7 +35,15 @@ result_t hal_gpio_init(uint8_t pin, const gpio_config_t *config)
 result_t hal_gpio_write(uint8_t pin, bool state)
 {
     if (!g_gpio_ctx[pin].initialized) return RESULT_INVALID_PARAM;
+    bool old_state = g_gpio_ctx[pin].state;
     g_gpio_ctx[pin].state = state;
+
+    if (g_gpio_ctx[pin].mode == GPIO_MODE_OUTPUT &&
+        g_gpio_ctx[pin].irq_callback) {
+        if (state != old_state) {
+            trigger_irq(pin);
+        }
+    }
     return RESULT_OK;
 }
 
@@ -43,6 +58,9 @@ result_t hal_gpio_toggle(uint8_t pin)
 {
     if (!g_gpio_ctx[pin].initialized) return RESULT_INVALID_PARAM;
     g_gpio_ctx[pin].state = !g_gpio_ctx[pin].state;
+    if (g_gpio_ctx[pin].irq_callback) {
+        trigger_irq(pin);
+    }
     return RESULT_OK;
 }
 

@@ -69,7 +69,7 @@ void hal_flash_deinit(flash_region_t region) { (void)region; }
 
 /* Timer */
 uint32_t hal_get_tick_ms(void) { static uint32_t t=0; return ++t; }
-void hal_delay_ms(uint32_t ms) { for (volatile uint32_t i=0; i<ms*1000; i++) __asm volatile("nop"); }
+void hal_delay_ms(uint32_t ms) { for (volatile uint32_t i=0; i<ms*120000; i++) __asm volatile("nop"); }
 
 typedef struct { bool active; uint32_t interval_ms; timer_cb callback; void *user_data; } timer_entry_t;
 static timer_entry_t g_timers[8];
@@ -86,13 +86,21 @@ result_t hal_timer_start(timer_handle_t handle) { int i=(int)(intptr_t)handle-1;
 result_t hal_timer_stop(timer_handle_t handle) { int i=(int)(intptr_t)handle-1; if(i<0||i>=8)return RESULT_INVALID_PARAM; g_timers[i].active=false; return RESULT_OK; }
 result_t hal_timer_delete(timer_handle_t handle) { int i=(int)(intptr_t)handle-1; if(i<0||i>=8)return RESULT_INVALID_PARAM; memset(&g_timers[i],0,sizeof(timer_entry_t)); return RESULT_OK; }
 
-/* BLE */
+#if !defined(ESP_IDF)
+/* BLE stub when ESP-IDF not available */
 result_t hal_ble_init(const ble_config_t *c) { (void)c; return RESULT_OK; }
 result_t hal_ble_send(const uint8_t *d, size_t l) { (void)d; (void)l; return RESULT_OK; }
+result_t hal_ble_receive(uint8_t *b, size_t l, size_t *a, uint32_t t) { (void)b; (void)l; (void)t; if(a)*a=0; return RESULT_OK; }
 result_t hal_ble_start_advertising(void) { return RESULT_OK; }
 result_t hal_ble_stop_advertising(void) { return RESULT_OK; }
+result_t hal_ble_start_scan(void) { return RESULT_OK; }
+result_t hal_ble_stop_scan(void) { return RESULT_OK; }
+result_t hal_ble_connect(const uint8_t *a) { (void)a; return RESULT_OK; }
+result_t hal_ble_disconnect(void) { return RESULT_OK; }
 bool hal_ble_is_connected(void) { return false; }
+bool hal_ble_is_scanning(void) { return false; }
 void hal_ble_deinit(void) {}
+#endif
 
 /* Network */
 result_t hal_network_init(void) { return RESULT_OK; }

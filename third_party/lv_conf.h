@@ -23,7 +23,7 @@
 #define LV_STDARG_INCLUDE       <stdarg.h>
 
 #if LV_USE_STDLIB_MALLOC == LV_STDLIB_BUILTIN
-    #define LV_MEM_SIZE (32 * 1024U)
+    #define LV_MEM_SIZE (96 * 1024U)
     #define LV_MEM_POOL_EXPAND_SIZE 0
     #define LV_MEM_ADR 0
     #if LV_MEM_ADR == 0
@@ -104,9 +104,9 @@
  *==================*/
 #define LV_FONT_MONTSERRAT_8  0
 #define LV_FONT_MONTSERRAT_10 0
-#define LV_FONT_MONTSERRAT_12 0
+#define LV_FONT_MONTSERRAT_12 1
 #define LV_FONT_MONTSERRAT_14 1
-#define LV_FONT_MONTSERRAT_16 0
+#define LV_FONT_MONTSERRAT_16 1
 #define LV_FONT_MONTSERRAT_18 0
 #define LV_FONT_MONTSERRAT_20 1
 #define LV_FONT_MONTSERRAT_22 0
@@ -173,14 +173,14 @@
 #define LV_USE_COLORWHEEL   0
 #define LV_USE_IMGBTN       0
 #define LV_USE_KEYBOARD     0
-#define LV_USE_LED          0
-#define LV_USE_LIST         0
+#define LV_USE_LED          1
+#define LV_USE_LIST         1
 #define LV_USE_MENU         0
 #define LV_USE_METER        0
-#define LV_USE_MSGBOX       0
+#define LV_USE_MSGBOX       1
 #define LV_USE_SPAN         0
 #define LV_USE_SPINBOX      0
-#define LV_USE_SPINNER      0
+#define LV_USE_SPINNER      1
 #define LV_USE_TABVIEW      0
 #define LV_USE_TILEVIEW     0
 #define LV_USE_WIN          0
@@ -190,11 +190,11 @@
  *==================*/
 #define LV_USE_THEME_DEFAULT 1
 #if LV_USE_THEME_DEFAULT
-    #define LV_THEME_DEFAULT_DARK       0
+    #define LV_THEME_DEFAULT_DARK       1
     #define LV_THEME_DEFAULT_GROW       0
-    #define LV_THEME_DEFAULT_TRANSITION_TIME 80
+    #define LV_THEME_DEFAULT_TRANSITION_TIME 8
 #endif
-#define LV_USE_THEME_BASIC   1
+#define LV_USE_THEME_BASIC   0
 #define LV_USE_THEME_MONO    0
 
 /*==================

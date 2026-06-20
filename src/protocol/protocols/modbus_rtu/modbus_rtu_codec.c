@@ -21,7 +21,7 @@ static uint16_t modbus_rtu_calc_crc(const uint8_t *data, size_t len)
 static result_t modbus_rtu_encode(const protocol_frame_t *frame, uint8_t *buf,
                                   size_t buf_size, size_t *out_len)
 {
-    size_t total = 4 + frame->payload_len + 2;
+    size_t total = 2 + frame->payload_len + 2;
     if (total > buf_size) return RESULT_NO_MEMORY;
 
     buf[0] = (uint8_t)frame->header.dest_addr;

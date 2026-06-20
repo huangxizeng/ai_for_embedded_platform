@@ -134,7 +134,7 @@ uint32_t hal_get_tick_ms(void)
 
 void hal_delay_ms(uint32_t ms)
 {
-    for (volatile uint32_t i = 0; i < ms * 1000; i++) { __asm volatile("nop"); }
+    for (volatile uint32_t i = 0; i < ms * 120000; i++) { __asm volatile("nop"); }
 }
 
 typedef struct {
@@ -185,14 +185,21 @@ result_t hal_timer_delete(timer_handle_t handle)
     return RESULT_OK;
 }
 
-/* ===== BLE ===== */
-
+#if !defined(STM32WB)
+/* BLE stub when STM32WB not available */
 result_t hal_ble_init(const ble_config_t *config) { (void)config; return RESULT_OK; }
 result_t hal_ble_send(const uint8_t *data, size_t len) { (void)data; (void)len; return RESULT_OK; }
+result_t hal_ble_receive(uint8_t *buf, size_t len, size_t *actual, uint32_t timeout_ms) { (void)buf; (void)len; (void)timeout_ms; if(actual)*actual=0; return RESULT_OK; }
 result_t hal_ble_start_advertising(void) { return RESULT_OK; }
 result_t hal_ble_stop_advertising(void) { return RESULT_OK; }
+result_t hal_ble_start_scan(void) { return RESULT_OK; }
+result_t hal_ble_stop_scan(void) { return RESULT_OK; }
+result_t hal_ble_connect(const uint8_t *addr) { (void)addr; return RESULT_OK; }
+result_t hal_ble_disconnect(void) { return RESULT_OK; }
 bool hal_ble_is_connected(void) { return false; }
+bool hal_ble_is_scanning(void) { return false; }
 void hal_ble_deinit(void) {}
+#endif
 
 /* ===== Network ===== */
 

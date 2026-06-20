@@ -72,7 +72,11 @@ result_t ui_update(void)
 {
     if (!s_running) return RESULT_OK;
 
-    /* Let LVGL process events (real or stub) */
+    if (!ui_display_is_running()) {
+        s_running = false;
+        return RESULT_OK;
+    }
+
     ui_lvgl_update();
 
     switch (s_current_page) {

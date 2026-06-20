@@ -9,10 +9,14 @@ set(PROTOCOL_SOURCES
     protocols/custom_binary/custom_binary.c
     protocols/custom_binary/custom_binary_codec.c
     protocols/custom_binary/custom_binary_handler.c
+    protocols/http/protocol_http.c
+    protocols/tcp/protocol_tcp.c
+    protocols/udp/protocol_udp.c
+    protocols/mqtt/protocol_mqtt.c
 )
 
 add_library(protocol STATIC ${PROTOCOL_SOURCES})
-target_include_directories(protocol PUBLIC 
+target_include_directories(protocol PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
     ${CMAKE_CURRENT_SOURCE_DIR}
 )

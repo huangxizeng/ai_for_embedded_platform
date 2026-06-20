@@ -16,6 +16,10 @@
 #include "protocols/custom_binary/custom_binary.h"
 #include "protocols/modbus_rtu/modbus_rtu.h"
 #include "protocols/modbus_tcp/modbus_tcp.h"
+#include "protocols/http/protocol_http.h"
+#include "protocols/tcp/protocol_tcp.h"
+#include "protocols/udp/protocol_udp.h"
+#include "protocols/mqtt/protocol_mqtt.h"
 #endif
 #if MODULE_DEVICE
 #include "device/device.h"
@@ -67,6 +71,10 @@ result_t app_init(void)
     protocol_register(&custom_binary_def);
     protocol_register(&modbus_rtu_def);
     protocol_register(&modbus_tcp_def);
+    protocol_register(&protocol_http_def);
+    protocol_register(&protocol_tcp_def);
+    protocol_register(&protocol_udp_def);
+    protocol_register(&protocol_mqtt_def);
 #endif
 
 #if MODULE_DEVICE
@@ -96,13 +104,19 @@ void app_run(void)
         event_bus_process(&g_event_bus);
 #if MODULE_UI_LVGL
         ui_update();
+        if (!ui_display_is_running()) break;
 #endif
+        hal_delay_ms(1);
     }
 }
 
 int main(void)
 {
-    app_init();
+    result_t ret = app_init();
+    if (ret != RESULT_OK) {
+        LOG_ERROR(TAG, "Initialization failed: %d", ret);
+        return 1;
+    }
     app_run();
     return 0;
 }

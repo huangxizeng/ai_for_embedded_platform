@@ -47,6 +47,9 @@ static result_t modbus_tcp_decode(const uint8_t *buf, size_t len,
     frame->header.function_code = buf[7];
 
     uint16_t length = ((uint16_t)buf[4] << 8) | buf[5];
+    if (length < 1 || (size_t)(length - 1) > len - MODBUS_TCP_MBAP_LEN) {
+        return RESULT_INVALID_PARAM;
+    }
     frame->payload_len = length - 1;
 
     if (frame->payload_len > 0 && frame->payload_len <= sizeof(frame->payload)) {

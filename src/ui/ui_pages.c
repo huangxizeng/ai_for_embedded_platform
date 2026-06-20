@@ -5,6 +5,8 @@
 
 #define TAG "UI_PAGES"
 
+#if !LVGL_ENABLED
+
 result_t ui_page_home_init(void *parent)
 {
     (void)parent;
@@ -40,7 +42,6 @@ result_t ui_page_home_update(void)
 
 result_t ui_page_device_update(void)
 {
-    LOG_DEBUG(TAG, "Device page updated");
     return RESULT_OK;
 }
 
@@ -48,3 +49,5 @@ result_t ui_page_alert_update(void)
 {
     return RESULT_OK;
 }
+
+#endif

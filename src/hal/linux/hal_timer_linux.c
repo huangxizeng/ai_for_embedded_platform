@@ -1,6 +1,24 @@
-#define _GNU_SOURCE
 #include "hal/hal.h"
 #include <string.h>
+
+#ifdef __linux__
+#include <time.h>
+#include <unistd.h>
+
+uint32_t hal_get_tick_ms(void)
+{
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (uint32_t)(ts.tv_sec * 1000 + ts.tv_nsec / 1000000);
+}
+
+void hal_delay_ms(uint32_t ms)
+{
+    usleep(ms * 1000);
+}
+
+#else
+
 #include <windows.h>
 
 uint32_t hal_get_tick_ms(void)
@@ -12,6 +30,8 @@ void hal_delay_ms(uint32_t ms)
 {
     Sleep(ms);
 }
+
+#endif
 
 typedef struct timer_entry {
     bool              active;
